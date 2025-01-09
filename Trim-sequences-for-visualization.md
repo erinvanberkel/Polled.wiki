@@ -1,0 +1,19 @@
+Bgzip files
+
+````
+
+#!/bin/bash
+#SBATCH -J samtoolsview_het
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#Sbatch --mem 4GnB
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 06:00:00
+
+module load samtools/1.16.1-gcc
+samtools view -h -o filtered_1792D-11-15_cp.bam 1792D-11-15_cp.bam NC_037328.1:2129065-2729065
+
+````
