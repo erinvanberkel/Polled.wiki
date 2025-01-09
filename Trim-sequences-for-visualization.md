@@ -1,4 +1,23 @@
-Bgzip files
+Samtools sort
+````
+
+
+#!/bin/bash
+#SBATCH -J bam_sort_het
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#Sbatch --mem 4GB
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 06:00:00
+
+module load samtools/1.16.1-gcc
+samtools sort 1792D-11-15_cp.bam -o 1792D-11-15_cp.sorted.bam
+````
+
+Samtools view
 
 ````
 
