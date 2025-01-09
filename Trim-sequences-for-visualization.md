@@ -1,7 +1,5 @@
 Samtools sort
 ````
-
-
 #!/bin/bash
 #SBATCH -J bam_sort_het
 #SBATCH --nodes=1
@@ -16,11 +14,8 @@ Samtools sort
 module load samtools/1.16.1-gcc
 samtools sort 1792D-11-15_cp.bam -o 1792D-11-15_cp.sorted.bam
 ````
-
 Samtools view
-
 ````
-
 #!/bin/bash
 #SBATCH -J samtoolsview_het
 #SBATCH --nodes=1
@@ -34,5 +29,4 @@ Samtools view
 
 module load samtools/1.16.1-gcc
 samtools view -h -o filtered_1792D-11-15_cp.bam 1792D-11-15_cp.bam NC_037328.1:2129065-2729065
-
 ````
