@@ -1,3 +1,12 @@
+Making genomic bins from the reference fna file (it needs a .fai index to work)
+
+```
+cut -f1,2 GCA_040286185.1_UOA_Wagyu_1_genomic.fna.fai > wagyu_ref_chrms
+bedtools makewindows -g wagyu_ref_chrms -w 10000 > bins_10kb.bed
+sort -k1,1 -k2,2n bins_10kb.bed > bins_10kb.sorted.bed
+```
+
+
 Filter for uniquely mapped reads
 
 ```
@@ -8,20 +17,27 @@ for bam in /lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/wagyu_ref/map/*bam
 done
 ```
 
-Making genomic bins from the reference fna file (it needs a .fai index to work)
+Read coverage for each count file
 
 ```
-cut -f1,2 GCA_040286185.1_UOA_Wagyu_1_genomic.fna.fai > wagyu_ref_chrms
-bedtools makewindows -g wagyu_ref_chrms -w 10000 > bins_10kb.bed
-sort -k1,1 -k2,2n bins_10kb.bed > bins_10kb.sorted.bed
+#!/bin/bash
+#SBATCH -J read_counts
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem 64G
+#SBATCH -A ACF-UTK0171
+#SBATCH -p condo-trowan1
+#SBATCH -q condo
+#SBATCH -t 08:00:00
+
+
+module load bedtools2/2.30.0
+for bam in *uniq.bam; do
+    base="${bam%.uniq.bam}"
+    bedtools coverage -sorted -a /lustre/isaac24/proj/UTK0204/evanberk/wagyu/data/wagyu_ref/bins_10kb.bed -b "$bam" -counts > "${base}.counts.txt"
+done
 ```
 
-Count the number of reads per bin
-
-```
-bedtools makewindows -g wagyu_ref_chrms -w 10000 > bins_10kb.bed
-sort -k1,1 -k2,2n bins_10kb.bed > bins_10kb.sorted.bed
-```
 
 DNAcopy R script
 
@@ -40,12 +56,13 @@ library(DNAcopy)
 # -----------------------------
 count_dirs <- c(
   "/lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled/wagyu_ref/map",
-  "/lustre/isaac24/proj/UTK0204/evanberk/wagyu/other_samples/map"
+  "/lustre/isaac24/proj/UTK0204/evanberk/wagyu/polled2/wagyu_ref/map"
+  "/lustre/isaac24/proj/UTK0204/evanberk/wagyu/stillborn/wagyu_ref/map"
   # add more directories here if needed
 )
 
 # Output directory
-out_dir <- "/lustre/isaac24/proj/UTK0204/evanberk/wagyu/dnacopy_results"
+out_dir <- "/lustre/isaac24/proj/UTK0204/evanberk/polled/wagyu_ref/dnacopy_results"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # -----------------------------
@@ -128,6 +145,17 @@ cases <- c(
 controls <- c(
   "14P_wagyu_sorted",
   "2P_wagyuref_sorted"
+  "183_wagyuref_sorted"
+  "184_wagyuref_sorted"
+  "191_wagyuref_sorted"
+  "204_wagyuref_sorted"
+  "205_wagyuref_sorted"
+  "207_wagyuref_sorted"
+  "208_wagyuref_sorted"
+  "209_wagyuref_sorted"
+  "213_wagyuref_sorted"
+  "5480_wagyuref_sorted"
+  "9194_wagyuref_sorted"
 )
 
 missing_samples <- setdiff(c(cases, controls), colnames(counts_wide))
