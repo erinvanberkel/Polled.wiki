@@ -140,6 +140,14 @@ cases <- c(
   "21P_wagyuref_sorted",
   "5P_wagyuref_sorted",
   "8P_wagyuref_sorted"
+  "A2_wagyu_ref_sorted"
+  "B2_wagyu_ref_sorted"
+  "C2_wagyu_ref_sorted"
+  "D2_wagyu_ref_sorted"
+  "E2_wagyu_ref_sorted"
+  "F2_wagyu_ref_sorted"
+  "G2_wagyu_ref_sorted"
+  "H2_wagyu_ref_sorted"
 )
 
 controls <- c(
